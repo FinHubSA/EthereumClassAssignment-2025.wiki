@@ -15,31 +15,20 @@ These are the key functions to note for ERC-20 Tokens.
 1. balanceOf(address account)
 - Lets wallets show token balances of the address given in the parameter.
 
-transfer(address to, uint256 amount) – enables sending tokens.
+2. transfer(address to, uint256 amount)
+- Enables sending tokens.
 
-approve(address spender, uint256 amount) – allows third parties (like DEXs) to spend tokens.
+3. approve(address spender, uint256 amount)
+- Allows third parties (like DEXs) to spend tokens. They still are owned by the owner until the third party transfers them elsewhere.
+- This method has a similar function to the approval methods of the ERC-721 standard.
+- To revoke an approval set the approval amount for an address to 0.
 
-transferFrom(address from, address to, uint256 amount) – allows the actual transfer by a third party (e.g., after a trade on a DEX).
+4. transferFrom(address from, address to, uint256 amount)
+- Allows the actual transfer by a third party (e.g., after a trade on a DEX).
 
-totalSupply() – tells apps how many tokens exist.
+5. totalSupply()
+- Tells apps how many tokens exist.
 
-allowance(address owner, address spender) – shows how much a third party is allowed to spend.
-
-1. Per-token approval (approve)
-- Grants a single address permission to transfer one specific NFT.
-- Overwrites any previous approval for that token.
-- Does not allow multiple approvals for the same NFT.
-
-2. Operator approval (setApprovalForAll)
-- Grants an address permission to transfer all of the owner's NFTs.
-- Used by marketplaces and escrow services.
-- Can be revoked anytime.
-- It allows multiple operators to have the ability to transfer your tokens.
-
-3. Approvals Can Be Overwritten
-- Calling approve(newAddress, tokenId) overwrites any previous approval for that token.
-- Only one address can be approved at a time per token.
-- If approve(address(0), tokenId) is called, it revokes approval for that token.
-- setApprovalForAll(operatorAddress, false) revokes approval for that operator.
-
-4. Approved Addresses Can Transfer NFTs
+6. allowance(address owner, address spender)
+- Shows how much a third party is allowed to spend.
+- This shows the amount that the owner has approved the spender to spend.
