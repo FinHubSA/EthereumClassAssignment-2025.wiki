@@ -1,5 +1,7 @@
 ## [[Home | Home]]
 
+[[Setup|Setup]]
+
 ### **Fungible Tokens**
 
 [[ERC20 Standard|ERC20 Standard]]
