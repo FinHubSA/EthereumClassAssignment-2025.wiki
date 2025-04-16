@@ -46,8 +46,8 @@ This is the home page of Scaffold-ETH that we find at localhost:3000:
 
 <img src="https://github.com/user-attachments/assets/f86e637b-725a-4334-ba65-e1f12532718a" width="700">
 
-8. This submission for this assignment will be a github link to your own private repository.
-- On your [github accoun](https://github.com/) create a new repository called EthereumClassAssignment-2025. Please refer to [Step 2](https://github.com/FinHubSA/EthereumClassWorkshop-2025/wiki/Simple-Staking-Example#git-environment-set-up) of the tutorials guide if you have forgotten.
-- Set your origin url to be your newly created repository. Please refer to [Step 2](https://github.com/FinHubSA/EthereumClassWorkshop-2025/wiki/Simple-Staking-Example#git-environment-set-up) of the tutorials guide if you have forgotten.
+8. The submission for this assignment will be a github link to your own private repository.
+- On your [github accoun](https://github.com/) create a new repository called EthereumClassAssignment-2025. Please refer to [Step 2](https://github.com/FinHubSA/EthereumClassWorkshop-2025/wiki/Simple-Staking-Example#git-environment-set-up) of the tutorials guide.
+- Set your origin url to be your newly created repository. Please refer to [Step 2](https://github.com/FinHubSA/EthereumClassWorkshop-2025/wiki/Simple-Staking-Example#git-environment-set-up) of the tutorials guide.
 
 
