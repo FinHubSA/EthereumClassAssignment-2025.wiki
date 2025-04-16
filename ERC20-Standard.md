@@ -1,20 +1,29 @@
-In this prac we'll go through the basic concepts of the ERC-721 standard. We'll use the ERC-721 smart contract implementation by the OpenZeppelin library.
+During the tutorials we went through the [ERC-721](https://github.com/ethereum/ercs/blob/master/ERCS/erc-721.md) standard for Non Fungible Tokens. Any smart contract that implements this standard can mint (create) tokens that are unique. For this assignment we will look at the [ERC-20](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-20.md) standard. Any smart contract that implements this standard can mint tokens that are fungible meaning each token is identical in value and function to all others of the same type. 
 
-# Simple NFT
+# Fungibility
 
-The smart contract we are testing, YourCollectible.sol is a simple smart contract that implements the [ERC-721](https://github.com/ethereum/ercs/blob/master/ERCS/erc-721.md) standard by extending the ERC721 abstract smart contract by OpenZeppelin. It also extends the ERC721Enumerable and ERC721URIStorage.
+ERC-20 tokens are designed to be fungible, meaning one token is equivalent to another. The ERC-20 standard on the Ethereum blockchain is used by smart contracts to define the properties of the token, such as its name, symbol, and supply, as well as the rules for transferring tokens between accounts.
 
-The enumeration extension is OPTIONAL for ERC-721 smart contracts. This allows your contract to publish its full list of NFTs and make them discoverable. If implemented, a program can find the total supply and get all the NFTs using a for loop. For each user, it's also possible to iterate the tokens they owner using tokenOfOwnerByIndex function which gives the `index`th nft owned by the address passed to the function.
+The ERC-20 standard promotes interoperability by providing a standardized API for tokens, making it easier to integrate them with other products and services, such as wallets and exchanges.
 
-The metadata/storage extension is OPTIONAL for ERC-721 smart contracts. This allows your smart contract to be interrogated for its name and for details about the assets which your NFTs represent. OpenSea the market place for NFTs says:
-
-> Providing asset metadata allows applications like OpenSea to pull in rich data for digital assets and easily display them in-app. Digital assets on a given smart contract are typically represented solely by a unique identifier (e.g., the tokenId in ERC721), so metadata allows these assets to have additional properties, such as a name, description, and image.
-
-The tokenURI function in your ERC721 or the uri function in your ERC1155 contract should return an HTTP or IPFS URL. When queried, this URL should return a JSON blob of data with the metadata for your token [Source: OpenSea](https://docs.opensea.io/docs/metadata-standards).
+ERC-20 smart contracts are used when creating tokens that will be used as Currency or Utility Tokens.
 
 # Key Points
 
-These are the key points to note for ERC-721 Token Approvals.
+These are the key functions to note for ERC-20 Tokens.
+
+1. balanceOf(address account)
+- Lets wallets show token balances of the address given in the parameter.
+
+transfer(address to, uint256 amount) – enables sending tokens.
+
+approve(address spender, uint256 amount) – allows third parties (like DEXs) to spend tokens.
+
+transferFrom(address from, address to, uint256 amount) – allows the actual transfer by a third party (e.g., after a trade on a DEX).
+
+totalSupply() – tells apps how many tokens exist.
+
+allowance(address owner, address spender) – shows how much a third party is allowed to spend.
 
 1. Per-token approval (approve)
 - Grants a single address permission to transfer one specific NFT.
