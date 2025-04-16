@@ -11,3 +11,26 @@ The metadata/storage extension is OPTIONAL for ERC-721 smart contracts. This all
 > Providing asset metadata allows applications like OpenSea to pull in rich data for digital assets and easily display them in-app. Digital assets on a given smart contract are typically represented solely by a unique identifier (e.g., the tokenId in ERC721), so metadata allows these assets to have additional properties, such as a name, description, and image.
 
 The tokenURI function in your ERC721 or the uri function in your ERC1155 contract should return an HTTP or IPFS URL. When queried, this URL should return a JSON blob of data with the metadata for your token [Source: OpenSea](https://docs.opensea.io/docs/metadata-standards).
+
+# Key Points
+
+These are the key points to note for ERC-721 Token Approvals.
+
+1. Per-token approval (approve)
+- Grants a single address permission to transfer one specific NFT.
+- Overwrites any previous approval for that token.
+- Does not allow multiple approvals for the same NFT.
+
+2. Operator approval (setApprovalForAll)
+- Grants an address permission to transfer all of the owner's NFTs.
+- Used by marketplaces and escrow services.
+- Can be revoked anytime.
+- It allows multiple operators to have the ability to transfer your tokens.
+
+3. Approvals Can Be Overwritten
+- Calling approve(newAddress, tokenId) overwrites any previous approval for that token.
+- Only one address can be approved at a time per token.
+- If approve(address(0), tokenId) is called, it revokes approval for that token.
+- setApprovalForAll(operatorAddress, false) revokes approval for that operator.
+
+4. Approved Addresses Can Transfer NFTs
