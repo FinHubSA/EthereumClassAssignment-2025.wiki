@@ -1,43 +1,13 @@
 ## [[Home | Home]]
 
-### **Basics**
+### **Fungible Tokens**
 
-[[Terminal|Terminal]]
+[[ERC20 Standard|ERC20 Standard]]
 
-[[Git|Git]]
+[[Assignment 1|Assignment 1]]
 
-### **Setup**  
+### **Decentralized Exchanges**
 
-[[Installing NodeJS and Yarn|Installing NodeJS and Yarn]]  
+[[Uniswap V3|Uniswap V3]]
 
-[[Installing an Editor|Installing an Editor]]
-
-### **Ethereum**
-
-[[Introduction to Ethereum | Introduction to Ethereum]]
-
-#### **Tool Installation and Introduction**  
-
-[[Scaffold-ETH|Scaffold-ETH]]  
-
-[[Setup|Setup]]  
-
-#### **Introduction to Solidity** 
-
-[[Basic Concepts|Basic Concepts]]
-
-[[Data Types|Data Types]]
-
-[[Functions|Functions]]
-
-[[Contracts|Contracts]]
-
-#### **Practicals**
-
-[[Simple Staking Example |Simple Staking Example]]
-
-[[Simple NFT Example |Simple NFT Example]]
-
-[[Simple UI Example|Simple UI Example]]
-
-#### **Assignment 2025**
+[[Assignment 2|Assignment 2]]
