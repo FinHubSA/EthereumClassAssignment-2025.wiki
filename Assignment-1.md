@@ -2,7 +2,9 @@ In this assignment we'll go through the basic concepts of the ERC-20 standard. W
 
 # Meme Coin ERC-20 Token
 
-The smart contract we are going to test is the MemeCoin.sol. It is a simple smart contract that follows the ERC-20 standard for fungible tokens on Ethereum.
+The smart contract we are going to test is the MemeCoin.sol. It is a simple smart contract that follows the ERC-20 standard for fungible tokens on Ethereum. The token symbol is MC. For a coin to have value it must have a price. For example the current price of the TRUMP token is $7.84 USDC according to [Market Cap](https://coinmarketcap.com/currencies/official-trump). This means for whatever reason (speculation and hype in many cases 🤑), users can buy the TRUMP token using another crypto currency like USDC. In a free market, the forces of supply and demand determine this price. When the demand for TRUMP goes up relative to USDC, TRUMP price goes up relative to USDC. DEXs are the markets for crypto currency pairs. Part 2 of this assignment looks at a popular DEX called Uniswap.
+
+For part 1, we are going to have a simple exchange contract for our MC token called Vendor.sol. Our Vendor contract is going to be an exchange between our MC and ETH (so it is a simple MC/ETH liquidity pool). So it will sell MC in exchange for ETH and also buy MC and give out ETH. The price of MC is going to be fixed at 0.01. That means to get 1 MC a user must deposit 0.01 ETH or to get 100 MC a user must deposit 1 ETH.  
 
 ## Assignment
 
@@ -13,18 +15,17 @@ We'll use the main branch for Part 1 of the assignment.
 yarn test test/Assignment1.ts 
 ```
 
-2. We'll fix `addUser` method. The functionality is tested in the Mocha test case called `Add users`.
-- `TODO: make sure the function can receive ether`
-> hint: Only functions with `payable` in their signature can receive ether.
-- `TODO: use require to check if the user sent ether in the calling transaction`
-> hint: The msg.value global variable has the transaction value in wei
-- `TODO: use require to check if user already exists or not`
-> hint: Use the exists field in the User struct
-- `TODO: use require to check if user length is less than MAX_PEOPLE`
-> hint: Use solidity's string.concat and OpenZeppelin's Strings.toString method for the requirement error message
+2. We'll fix the constructor method
+- `TODO: create a _totalSupply of 1000 MC tokens with 18 decimal places for divisibility`
+> NOTE: ETH also has 18 decimal places for divisibility. The smallest unit is called Wei. All values in smart contracts are measured in the smallest units. This is true for tokens as well.
+- `TODO: create a vendor smart contract. This contract will be responsible for buying and selling your token in ETH`
+> NOTE: Smart contracts can deploy other smart contracts. This is what Decentralized Exchanges do when creating liquidity pools for crypto currency pairs. Each pair has it's own smart contract that is deployed from the Factory smart contract of the DEX.
+- `TODO: assign the vendorAddress using the newly created vendor smart contract`
+- `TODO:  mint the _totalSupply of tokens to the vendor address`
 
-> Question: Why do we put the require methods at the top of the method?
-- `TODO: create the user object in memory`
-> hint: Use the User struct to check the fields to put
-- `TODO: store the user in the users key value mapping and the userAddresses array`
+2. We'll fix the Vendor smart contract
+- `TODO: make the Vendor contract Ownable using Openzeppelin smart contracts`
+- `TODO: edit the constructor to set the owner's address`
+
+3. We'll fix the buyTokens method
 - `TODO: emit the UserAdded log`
