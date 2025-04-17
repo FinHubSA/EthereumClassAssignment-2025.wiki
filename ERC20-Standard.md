@@ -4,9 +4,9 @@ During the tutorials we went through the [ERC-721](https://github.com/ethereum/e
 
 ERC-20 tokens are designed to be fungible, meaning one token is equivalent to another. The ERC-20 standard on the Ethereum blockchain is used by smart contracts to define the properties of the token, such as its name, symbol, and supply, as well as the rules for transferring tokens between accounts.
 
-The ERC-20 standard promotes interoperability by providing a standardized API for tokens, making it easier to integrate them with other products and services, such as wallets and exchanges.
+The ERC-20 standard promotes interoperability by providing a standardized API for tokens, making it easier to integrate them with other products and services, such as wallets and exchanges. ERC-20 smart contracts are used when creating tokens that will be used as Currency or Utility Tokens. 
 
-ERC-20 smart contracts are used when creating tokens that will be used as Currency or Utility Tokens.
+For example, PicknPay could put their smart shopper points (SMP) program on the blockchain. This would mean shoppers with the SMP can trade them for other crypto currencies such as ETH (WETH if traded on a DEX like Uniswap). Depending on the demand for SMP, it's price relative to other crypto currencies might increase which could be an incentive for PicknPay to put their SMP on the blockchain as well.
 
 # Key Points
 
