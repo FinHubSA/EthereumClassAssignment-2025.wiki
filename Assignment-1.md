@@ -30,4 +30,22 @@ yarn test test/Assignment1.ts
 - `TODO: edit the constructor to set the owner's address`
 
 3. We'll fix the buyTokens method
-- `TODO: emit the UserAdded log`
+- `TODO: make the buyTokens method a payable function`
+- `TODO: check that the msg.value is set`
+- `TODO: calculate the amount of tokens buyable`
+> HINT: use the tokensPerEth. Tokens should be expressed in the lowest unit. Do some math to express in the simplest form. 
+- `TODO: check that vendor has enough tokens to sell to msg.sender`
+- `TODO: transfer the tokens from the vendor to the msg.sender`
+- `TODO: calculate any change left from the MC token purchase and refund any excess`
+- `TODO: emit a BuyTokens event`
+
+4. We'll fix the sellTokens method
+- `TODO: check that the requested tokens to sell > 0`
+- `TODO: check that the user has enough tokens to do the swap`
+- `TODO: check that the vendor has enough ETH to pay for the tokens`
+- `TODO: transfer tokens to the vendor and check for success`
+- `TODO: transfer ETH to the seller and check for success`
+
+5. We'll fix the withdraw method
+- `TODO: make sure only the owner can withdraw`
+- `TODO: withdraw the total amount to the owner`
