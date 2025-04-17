@@ -2,7 +2,9 @@ In this assignment we'll go through the basic concepts of the ERC-20 standard. W
 
 # Meme Coin ERC-20 Token
 
-The smart contract we are going to test is the MemeCoin.sol. It is a simple smart contract that follows the ERC-20 standard for fungible tokens on Ethereum. The token symbol is MC. For a coin to have value it must have a price. For example the current price of the TRUMP token is $7.84 USDC according to [Market Cap](https://coinmarketcap.com/currencies/official-trump). This means for whatever reason (speculation and hype in many cases 🤑), users can buy the TRUMP token using another crypto currency like USDC. In a free market, the forces of supply and demand determine this price. When the demand for TRUMP goes up relative to USDC, TRUMP price goes up relative to USDC. DEXs are the markets for crypto currency pairs. Part 2 of this assignment looks at a popular DEX called Uniswap.
+The smart contract we are going to test is the MemeCoin.sol. It is a simple smart contract that follows the ERC-20 standard for fungible tokens on Ethereum. The token symbol is MC. 
+
+For a coin to have value it must have a price. For example the current price of the TRUMP token is $7.84 USDC according to [Market Cap](https://coinmarketcap.com/currencies/official-trump). This means for whatever reason (speculation and hype in many cases 🤑), users can buy the TRUMP token using another crypto currency like USDC. In a free market, the forces of supply and demand determine this price. When the demand for TRUMP goes up relative to USDC, TRUMP price goes up relative to USDC. DEXs are the markets for crypto currency pairs. Part 2 of this assignment looks at a popular DEX called Uniswap.
 
 For part 1, we are going to have a simple exchange contract for our MC token called Vendor.sol. Our Vendor contract is going to be an exchange between our MC and ETH (so it is a simple MC/ETH liquidity pool). So it will sell MC in exchange for ETH and also buy MC and give out ETH. The price of MC is going to be fixed at 0.01. That means to get 1 MC a user must deposit 0.01 ETH or to get 100 MC a user must deposit 1 ETH.  
 
