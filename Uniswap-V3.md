@@ -51,7 +51,7 @@ Impermanent loss happens when token prices diverge from when you deposited liqui
 
 ## Uniswap V3
 
-### Concentrated Liquidity
+### [Concentrated Liquidity](https://blog.uniswap.org/uniswap-v3#concentrated-liquidity)
 
 In Uniswap v2, liquidity is distributed evenly along an `𝑥 ⋅ 𝑦 = 𝑘` price curve, with assets reserved for all prices between 0 and infinity. For most pools, a majority of this liquidity is never put to use. As an example, the v2 DAI/USDC pair reserves just ~0.50% of capital for trading between $0.99 and $1.01 , the price range in which LPs would expect to see the most volume and consequently earn the most fees.
 
@@ -59,7 +59,7 @@ V2 LPs only earn fees on a small portion of their capital, which can fail to app
 
 In Uniswap v3, LP's can concentrate their capital within custom price ranges, providing greater amounts of liquidity at desired prices. In doing so, LPs construct individualized price curves that reflect their own preferences. Here is an article on [concentrated liquidity](https://www.rareskills.io/post/uniswap-v3-concentrated-liquidity).
 
-### Non Fungible Liquidity
+### [Non Fungible Liquidity](https://blog.uniswap.org/uniswap-v3#nonfungible-liquidity)
 
 As a byproduct of per-LP custom price curves, liquidity positions are no longer fungible and are not represented as ERC20 tokens in the core protocol.
 
