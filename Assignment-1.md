@@ -25,11 +25,11 @@ yarn test test/Assignment1.ts
 - `TODO: assign the vendorAddress using the newly created vendor smart contract`
 - `TODO:  mint the _totalSupply of tokens to the vendor address`
 
-2. We'll fix the Vendor smart contract
+3. We'll fix the Vendor smart contract
 - `TODO: make the Vendor contract Ownable using Openzeppelin smart contracts`
 - `TODO: edit the constructor to set the owner's address`
 
-3. We'll fix the buyTokens method
+4. We'll fix the buyTokens method
 - `TODO: make the buyTokens method a payable function`
 - `TODO: check that the msg.value is set`
 - `TODO: calculate the amount of tokens buyable`
@@ -39,18 +39,18 @@ yarn test test/Assignment1.ts
 - `TODO: calculate any change left from the MC token purchase and refund any excess`
 - `TODO: emit a BuyTokens event`
 
-4. We'll fix the sellTokens method
+5. We'll fix the sellTokens method
 - `TODO: check that the requested tokens to sell > 0`
 - `TODO: check that the user has enough tokens to do the swap`
 - `TODO: check that the vendor has enough ETH to pay for the tokens`
 - `TODO: transfer tokens to the vendor and check for success`
 - `TODO: transfer ETH to the seller and check for success`
 
-5. We'll fix the withdraw method
+6. We'll fix the withdraw method
 - `TODO: make sure only the owner can withdraw`
 - `TODO: withdraw the total amount to the owner`
 
-6. Run the tests. They should all pass.
+7. Run the tests. They should all pass.
 ```bash
 yarn test test/Assignment1.ts 
 ```
