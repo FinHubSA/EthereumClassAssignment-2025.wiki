@@ -54,3 +54,20 @@ yarn test test/Assignment1.ts
 ```bash
 yarn test test/Assignment1.ts 
 ```
+
+7. We'll now buy some tokens from the Vendor smart contract on the UI
+- Deploy the MemeCoin.sol smart contract on your local hardhat network
+- Start the application
+- Open your browser and open the app on http://localhost:3000 and click on `Debug Contracts`.
+> NOTE: You will only see MemeCoin smart contract and it's variables but not the Vendor smart contract.
+- To show the Vendor smart contract and it's variables, we must provide our Scaffold-Eth next.js app with a blue-print of Vendor.sol
+> QUESTION: Why didn't we need to do this for MemeCoin?
+- In Visual Studio file explorer, open packages/hardhat/artifacts/contracts/Vendor.sol/Vendor.json
+- Copy the `abi` portion of that file
+- In Visual Studio file explorer, open packages/nextjs/contracts/deployedContracts.ts
+- Under MemeCoin object, create Vendor object. Put the address and also the abi you copied earlier.
+> HINT: Check the MemeCoin for the vendor address
+- Refresh the `http://localhost:3000/debug` page. You should now see the `Vendor` smart contract button.
+
+8. Now we will buy some MC tokens from the vendor
+- `TODO: Take a snapshot of the http://localhost:3000/debug page and add it to your readme in the `
