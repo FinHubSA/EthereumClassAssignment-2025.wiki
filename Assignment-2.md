@@ -1,4 +1,4 @@
-In this assignment we'll go through some simple interactions with the Uniswap V3 smart contracts. It'll give you a basic understand of a DEX, Liquidity Pools and Automated Market Makers.
+In this assignment we'll go through some simple interactions with the Uniswap V3 smart contracts. It'll give you a basic understanding of a DEX, Liquidity Pools and Automated Market Makers. The 
 
 # Uniswap V3 Smart Contracts
 
@@ -14,11 +14,23 @@ Uniswap V3 smart contracts are divided into 2 repositories; [Core](https://githu
 - `SwapRouter`: provide the interface for token trade.
 - `NonfungiblePositionManager`: provide functionalities of adding/ removing/ modifying pool’s liquidity, and tokenize liquidity through NFT
 
-In this assignment we are going to install the Uniswap V3 smart contracts locally. Once we have done this we will then:
-1. Mint our MC token
-2. Create a liquidity pool for our MC/WETH token
-3. Mint or create liquidity for the liquidity pool
-4. Do a swap using the liquidity in the liquidity pool
+## Liquidity Locking
+
+When a crypto asset project is created one of the ways to maximize the attractiveness of your project and ensure investor trust is by `locking liquidity`. Locking plays a huge component and is one of the most distinguishable signallers of project trustworthiness. Every project, especially presales, should be locking some of their liquidity.
+
+[Liquidity locking](https://uncx.network/blog/liquidity-locking-explained#what-is-liquidity-locking) involves storing liquidity provider (LP) tokens in smart contracts for a pre-determined amount of time (locking/unlocking date). These smart contracts are called liquidity lockers. When developers add tokens to liquidity pools, they receive LP tokens representing the liquidity provided in the form of new tokens. Developers can at any time use the LP tokens to withdraw liquidity.
+
+Liquidity lockers allow developers to preemptively lock away a set % of liquidity upon token launch for a specific period of time of their choosing. This prevents `instant rugging` upon launch (prevents them from being able to withdraw all project liquidity and disappear with it). It’s an approach that ensures developers don’t have control of users’ funds.
+
+The point is simple — When an investor sees that a majority of the project’s liquidity is locked (whether presale stage or afterwards), they feel safer purchasing the token. This also encourages investors to purchase larger shares of the projects’ tokens.
+
+### Liquidity Custodian
+
+In this assignement we have a contract called LiquidityCustodian. This smart contract acts like a Liquidity Locker although we are not doing any locking for this assignment. The contract will simply hold the token that represents the Liquidity Providers' liquidity. It can be extended to be a liquidity locking smart contract. The LiquidityCustodian smart contract is going to have logic for:
+
+1. Creating a liquidity pool for our MC/WETH token
+2. Mint or create liquidity for the liquidity pool
+3. Removing custody of the liquidity token and giving it back to the owner
 
 ## Setup
 
@@ -46,41 +58,60 @@ npm install
 ## Assignment
 
 We'll use the `uniswap-pool` branch for Part 2 of the assignment.
+> NOTE: We are using an earlier version of solidity and OpenZeppelin libraries. This is because we are using the @uniswap/v3-core and @uniswap/v3-periphery libraries (check packages/hardhat/package.json). These libraries require a lower version of OpenZeppelin and Solidity. We could have made our own interfaces for the Uniswap smart contracts we interact with and used latest versions of Solidity and OpenZeppelin.
 
-1. First get the `uniswap-pool` branch and switch to it.
+
+1. First fetch the `uniswap-pool` branch from upstream and create a new local branch using the remote branch you fetched:
 ```bash
-yarn test test/Assignment1.ts 
+git fetch upstream uniswap-pool
+git checkout -b uniswap-pool upstream/uniswap-pool
 ```
 
-2. We'll fix the constructor method
-- `TODO: create a _totalSupply of 1000 MC tokens with 18 decimal places for divisibility`
+2. Run `yarn install` to make sure all dependencies are installed
+```bash
+yarn install
+```
+
+3. We'll first fix the MemeCoin.sol smart contract
+- `TODO: create a _totalSupply of 1000 tokens which have 18 decimal places`
 > NOTE: ETH also has 18 decimal places for divisibility. The smallest unit is called Wei. All values in smart contracts are measured in the smallest units. This is true for tokens as well.
-- `TODO: create a vendor smart contract. This contract will be responsible for buying and selling your token in ETH`
-> NOTE: Smart contracts can deploy other smart contracts. This is what Decentralized Exchanges do when creating liquidity pools for crypto currency pairs. Each pair has it's own smart contract that is deployed from the Factory smart contract of the DEX.
-- `TODO: assign the vendorAddress using the newly created vendor smart contract`
-- `TODO:  mint the _totalSupply of tokens to the vendor address`
+- `TODO: mint the _totalSupply of tokens to the owner`
 
-2. We'll fix the Vendor smart contract
-- `TODO: make the Vendor contract Ownable using Openzeppelin smart contracts`
-- `TODO: edit the constructor to set the owner's address`
+4. We'll fix the LiquidityCustodian.sol smart contract
+- `TODO: make the LiquidityCustodian contract an IERC721Receiver`
+- `TODO: create the onERC721Received function`
+> NOTE: the function should create an NFT deposit for the sender of NFT to this smart contract
 
-3. We'll fix the buyTokens method
-- `TODO: make the buyTokens method a payable function`
-- `TODO: check that the msg.value is set`
-- `TODO: calculate the amount of tokens buyable`
-> HINT: use the tokensPerEth. Tokens should be expressed in the lowest unit. Do some math to express in the simplest form. 
-- `TODO: check that vendor has enough tokens to sell to msg.sender`
-- `TODO: transfer the tokens from the vendor to the msg.sender`
-- `TODO: calculate any change left from the MC token purchase and refund any excess`
-- `TODO: emit a BuyTokens event`
+3. We'll fix the _createDeposit method
+- `TODO: get the details of the liquidity position from the uniswap NFT manager`
+- `TODO: create Deposit object using the detail above and store it in the deposits mapping`
+> NOTE: the owner of the deposit is whoever has created the liquidity position through this contract or elsewhere and sent this contract their NFT
+- `TODO: store the tokenId in the owners' token array that is in the liquidityTokens mapping`
 
-4. We'll fix the sellTokens method
-- `TODO: check that the requested tokens to sell > 0`
-- `TODO: check that the user has enough tokens to do the swap`
-- `TODO: check that the vendor has enough ETH to pay for the tokens`
-- `TODO: transfer tokens to the vendor and check for success`
-- `TODO: transfer ETH to the seller and check for success`
+4. We'll fix the createPool method
+- `TODO: assign WETH and MC addresses to new variables token0_ and token1_ addresses`
+> NOTE: for a uniswap pool token0 address should be strictly less than token1 by sort order. 
+- `TODO: create a liquidity pool of WETH and MC token using the uniswap factory`
+- `TODO: assign the liquidityPoolAddress`
+- `TODO: get the square of the price using at the _poolTick TickMath library from Uniswap`
+> NOTE: sqrtPriceX96 is a A Fixed point number representing the square root of the ratio of the two assets (token1/token0)
+- `TODO: initialize the liquidity pool with the sqrtPriceX96`
+- `TODO: emit the PoolCreate event`
 
-5. We'll fix the withdraw method
-- `TODO: make sure only the owner can withdraw`
-- `TODO: withdraw the total amount to the owner`
+5. We'll fix the mintNewPosition method
+- `TODO: transfer the token0, amount0ToMint, from the msg.sender to this contract`
+- `TODO: transfer the token1, amount1ToMint, from the msg.sender to this contract`
+- `TODO: approve the uniswap position manager to transfer amount0ToMint of token0`
+- `TODO: approve the uniswap position manager to transfer amount1ToMint of token1`
+- `TODO: mint the liquidity position in the uniswap position manager using the params above`
+> NOTE: this returns the tokenId of the minted NFT that represents the liquidity position
+- `TODO: create the deposit record for the minter/msg.sender`
+
+6. We'll complete the _deleteLiquidityToken method
+- `TODO: complete the functions _deleteLiquidityToken`
+> NOTE: we implemented a similar method during tutorials
+
+7. Run the tests. They should all pass.
+```bash
+yarn test
+```
