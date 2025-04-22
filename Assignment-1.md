@@ -50,7 +50,7 @@ yarn test test/Assignment1.ts
 - `TODO: make sure only the owner can withdraw`
 - `TODO: withdraw the total amount to the owner`
 
-8. Run the tests. They should all pass.
+6. Run the tests. They should all pass.
 ```bash
-yarn test
+yarn test test/Assignment1.ts 
 ```
