@@ -49,3 +49,8 @@ yarn test test/Assignment1.ts
 5. We'll fix the withdraw method
 - `TODO: make sure only the owner can withdraw`
 - `TODO: withdraw the total amount to the owner`
+
+8. Run the tests. They should all pass.
+```bash
+yarn test
+```
