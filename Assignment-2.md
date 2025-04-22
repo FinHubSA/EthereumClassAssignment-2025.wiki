@@ -72,23 +72,28 @@ git checkout -b uniswap-pool upstream/uniswap-pool
 yarn install
 ```
 
-3. We'll first fix the MemeCoin.sol smart contract
+3. Run the tests. They should all fail.
+```bash
+yarn test test/Assignment2.ts 
+```
+
+4. We'll first fix the MemeCoin.sol smart contract
 - `TODO: create a _totalSupply of 1000 tokens which have 18 decimal places`
 > NOTE: ETH also has 18 decimal places for divisibility. The smallest unit is called Wei. All values in smart contracts are measured in the smallest units. This is true for tokens as well.
 - `TODO: mint the _totalSupply of tokens to the owner`
 
-4. We'll fix the LiquidityCustodian.sol smart contract
+5. We'll fix the LiquidityCustodian.sol smart contract
 - `TODO: make the LiquidityCustodian contract an IERC721Receiver`
 - `TODO: create the onERC721Received function`
 > NOTE: the function should create an NFT deposit for the sender of NFT to this smart contract
 
-3. We'll fix the _createDeposit method
+6. We'll fix the _createDeposit method
 - `TODO: get the details of the liquidity position from the uniswap NFT manager`
 - `TODO: create Deposit object using the detail above and store it in the deposits mapping`
 > NOTE: the owner of the deposit is whoever has created the liquidity position through this contract or elsewhere and sent this contract their NFT
 - `TODO: store the tokenId in the owners' token array that is in the liquidityTokens mapping`
 
-4. We'll fix the createPool method
+7. We'll fix the createPool method
 - `TODO: assign WETH and MC addresses to new variables token0_ and token1_ addresses`
 > NOTE: for a uniswap pool token0 address should be strictly less than token1 by sort order. 
 - `TODO: create a liquidity pool of WETH and MC token using the uniswap factory`
@@ -98,7 +103,7 @@ yarn install
 - `TODO: initialize the liquidity pool with the sqrtPriceX96`
 - `TODO: emit the PoolCreate event`
 
-5. We'll fix the mintNewPosition method
+8. We'll fix the mintNewPosition method
 - `TODO: transfer the token0, amount0ToMint, from the msg.sender to this contract`
 - `TODO: transfer the token1, amount1ToMint, from the msg.sender to this contract`
 - `TODO: approve the uniswap position manager to transfer amount0ToMint of token0`
@@ -107,11 +112,11 @@ yarn install
 > NOTE: this returns the tokenId of the minted NFT that represents the liquidity position
 - `TODO: create the deposit record for the minter/msg.sender`
 
-6. We'll complete the _deleteLiquidityToken method
+9. We'll complete the _deleteLiquidityToken method
 - `TODO: complete the functions _deleteLiquidityToken`
 > NOTE: we implemented a similar method during tutorials
 
-7. Run the tests. They should all pass.
+10. Run the tests. They should all pass.
 ```bash
-yarn test
+yarn test test/Assignment2.ts 
 ```
