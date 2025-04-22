@@ -16,15 +16,38 @@ Uniswap V3 smart contracts are divided into 2 repositories; [Core](https://githu
 
 In this assignment we are going to install the Uniswap V3 smart contracts locally. Once we have done this we will then:
 1. Mint our MC token
-2. Create a liquidity pool for our MC token
+2. Create a liquidity pool for our MC/WETH token
 3. Mint or create liquidity for the liquidity pool
 4. Do a swap using the liquidity in the liquidity pool
+
+## Setup
+
+To avoid the complexities in deploying the Uniswap V3 smart contracts locally, we will use a repository created specifically for that.
+
+1. On your terminal, navigate to a directory/folder of your choice using `cd example/directory` and run the following git command in your terminal:
+```bash
+git clone https://github.com/FinHubSA/hardhat-uniswapV3-deploy.git
+```
+
+2. Navigate into the `hardhat-uniswapV3-deploy` then run the command `npm install` to install the nodejs libraries
+```bash
+cd hardhat-uniswapV3-deploy
+npm install
+```
+
+> This command will:
+
+> - Install the [uniswap V3 core and periphery](https://docs.uniswap.org/contracts/v3/overview) contract files.
+> - Install the [uniswap V3 hardhat deploy scripts](https://github.com/Uniswap/hardhat-v3-deploy).
+
+
+3. Now you will be able to deploy Uniswap V3 smart contracts on your local hardhat network which we will do in the assignment.
 
 ## Assignment
 
 We'll use the `uniswap-pool` branch for Part 2 of the assignment.
 
-1. Run the tests. They should fail.
+1. First get the `uniswap-pool` branch and switch to it.
 ```bash
 yarn test test/Assignment1.ts 
 ```
