@@ -12,6 +12,8 @@ If you have any issues, or run into any problems, please contact Takunda Chirema
 
 ## Table of Content
 
+[[Setup|Setup]]
+
 ### **Fungible Tokens**
 
 [[ERC20 Standard|ERC20 Standard]]
