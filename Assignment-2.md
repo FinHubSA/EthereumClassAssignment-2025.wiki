@@ -14,17 +14,7 @@ Uniswap V3 smart contracts are divided into 2 repositories; [Core](https://githu
 - `SwapRouter`: provide the interface for token trade.
 - `NonfungiblePositionManager`: provide functionalities of adding/ removing/ modifying pool’s liquidity, and tokenize liquidity through NFT
 
-## Liquidity Locking
-
-When a crypto asset project is created one of the ways to maximize the attractiveness of your project and ensure investor trust is by `locking liquidity`. Locking plays a huge component and is one of the most distinguishable signallers of project trustworthiness. Every project, especially presales, should be locking some of their liquidity.
-
-[Liquidity locking](https://uncx.network/blog/liquidity-locking-explained#what-is-liquidity-locking) involves storing liquidity provider (LP) tokens in smart contracts for a pre-determined amount of time (locking/unlocking date). These smart contracts are called liquidity lockers. When developers add tokens to liquidity pools, they receive LP tokens representing the liquidity provided in the form of new tokens. Developers can at any time use the LP tokens to withdraw liquidity.
-
-Liquidity lockers allow developers to preemptively lock away a set % of liquidity upon token launch for a specific period of time of their choosing. This prevents `instant rugging` upon launch (prevents them from being able to withdraw all project liquidity and disappear with it). It’s an approach that ensures developers don’t have control of users’ funds.
-
-The point is simple — When an investor sees that a majority of the project’s liquidity is locked (whether presale stage or afterwards), they feel safer purchasing the token. This also encourages investors to purchase larger shares of the projects’ tokens.
-
-### Liquidity Custodian
+## Liquidity Custodian
 
 In this assignement we have a contract called LiquidityCustodian. This smart contract acts like a Liquidity Locker although we are not doing any locking for this assignment. The contract will simply hold the token that represents the Liquidity Providers' liquidity. It can be extended to be a liquidity locking smart contract. The LiquidityCustodian smart contract is going to have logic for:
 
