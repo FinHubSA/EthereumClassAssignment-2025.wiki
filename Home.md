@@ -16,11 +16,15 @@ If you have any issues, or run into any problems, please contact Takunda Chirema
 
 [[ERC20 Standard|ERC20 Standard]]
 
+[[Marking /50|Marking /50]]
+
 [[Assignment 1|Assignment 1]]
 
 ### **Decentralized Exchanges**
 
 [[Uniswap V3|Uniswap V3]]
+
+[[Marking /50|Marking /50]]
 
 [[Assignment 2|Assignment 2]]
 
