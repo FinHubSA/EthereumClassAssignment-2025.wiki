@@ -70,4 +70,7 @@ yarn test test/Assignment1.ts
 - Refresh the `http://localhost:3000/debug` page. You should now see the `Vendor` smart contract button.
 
 8. Now we will buy some MC tokens from the vendor
-- `TODO: Take a snapshot of the http://localhost:3000/debug page and add it to your readme in the `
+- `TODO: Take a snapshot of the http://localhost:3000/debug page and add it to your readme in Checkpoint 1`
+- `TODO: Purchase 100 MC tokens from the Vendor contract`
+- `TODO: Take a snapshot of the http://localhost:3000/token-vendor page and add it to your readme in Checkpoint 2`
+ 
