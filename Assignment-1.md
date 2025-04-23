@@ -65,7 +65,7 @@ yarn test test/Assignment1.ts
 - In Visual Studio file explorer, open packages/hardhat/artifacts/contracts/Vendor.sol/Vendor.json
 - Copy the `abi` portion of that file
 - In Visual Studio file explorer, open packages/nextjs/contracts/deployedContracts.ts
-- Under MemeCoin object, create Vendor object. Put the address and also the abi you copied earlier.
+- `TODO: Under MemeCoin object, create Vendor object. Put the address and also the abi you copied earlier`
 > HINT: Check the MemeCoin for the vendor address
 - Refresh the `http://localhost:3000/debug` page. You should now see the `Vendor` smart contract button.
 
