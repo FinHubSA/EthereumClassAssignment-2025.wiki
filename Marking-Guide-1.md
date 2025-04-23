@@ -1,4 +1,4 @@
-# Marking Guide
+# Assignment 1
 
 - Assigment 1 will be marked out of 50.
 > 48 (TODOs) + 2 (Correctness i.e. Passing Tests)
