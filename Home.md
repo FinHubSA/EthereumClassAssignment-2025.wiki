@@ -16,7 +16,7 @@ If you have any issues, or run into any problems, please contact Takunda Chirema
 
 [[ERC20 Standard|ERC20 Standard]]
 
-[[Marking Guide|Marking Guide]]
+[[Marking Guide 1|Marking Guide 1]]
 
 [[Assignment 1|Assignment 1]]
 
@@ -24,7 +24,7 @@ If you have any issues, or run into any problems, please contact Takunda Chirema
 
 [[Uniswap V3|Uniswap V3]]
 
-[[Marking /50|Marking /50]]
+[[Marking Guide 2|Marking Guide 2]]
 
 [[Assignment 2|Assignment 2]]
 
