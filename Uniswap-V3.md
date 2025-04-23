@@ -66,3 +66,13 @@ As a byproduct of per-LP custom price curves, liquidity positions are no longer 
 Instead, LP positions will be represented by non-fungible tokens (NFTs). However, common shared positions can be made fungible (ERC20) via peripheral contracts or through other partner protocols. Additionally, trading fees are no longer automatically reinvested back into the pool on LPs' behalf.
 
 Over time we expect increasingly sophisticated strategies to be tokenized, making it possible for LPs to participate while maintaining a passive user experience. This could include multi-positions, auto-rebalancing to concentrate around the market price, fee reinvestment, lending, and more.
+
+## Liquidity Locking
+
+When a crypto asset project is created one of the ways to maximize the attractiveness of your project and ensure investor trust is by `locking liquidity`. Locking plays a huge component and is one of the most distinguishable signallers of project trustworthiness. Every project, especially presales, should be locking some of their liquidity.
+
+[Liquidity locking](https://uncx.network/blog/liquidity-locking-explained#what-is-liquidity-locking) involves storing liquidity provider (LP) tokens in smart contracts for a pre-determined amount of time (locking/unlocking date). These smart contracts are called liquidity lockers. When developers add tokens to liquidity pools, they receive LP tokens representing the liquidity provided in the form of new tokens. Developers can at any time use the LP tokens to withdraw liquidity.
+
+Liquidity lockers allow developers to preemptively lock away a set % of liquidity upon token launch for a specific period of time of their choosing. This prevents `instant rugging` upon launch (prevents them from being able to withdraw all project liquidity and disappear with it). It’s an approach that ensures developers don’t have control of users’ funds.
+
+The point is simple — When an investor sees that a majority of the project’s liquidity is locked (whether presale stage or afterwards), they feel safer purchasing the token. This also encourages investors to purchase larger shares of the projects’ tokens.
