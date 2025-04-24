@@ -8,7 +8,7 @@ The assignment is based on Fungible Tokens that follow the ERC20 standard. In cl
 
 > NOTE: This is an individual assignment and plagiarism will be penalized. Any new concepts will have links provided for you to read through before attempting the assignment. Please read the wiki for the detailed assignment requirements.
 
-Assignment 2 did not incoporate `SWAP transactions` for the DEXs. This is intentional. This will be part of the exam. You can look up how to do a SWAP on Uniswap and play around with a unit test on how to do this.
+Assignment 2 did not incoporate `SWAP transactions` for the DEXs. This will be part of the practical exam. You can look up how to do a SWAP on Uniswap and play around with a unit test on how to do this.
 
 If you have any issues, or run into any problems, please contact Takunda Chirema: [takunda.chirema@uct.ac.za](mailto:takunda.chirema@uct.ac.za)
 
