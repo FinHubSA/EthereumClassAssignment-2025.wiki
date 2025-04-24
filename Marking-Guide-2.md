@@ -7,6 +7,6 @@
 
 > 1 mark for correctness
 
-> 0.5 marks for commenting: comment on what each TODO is for or why it's necessary
+> 0.5 marks for inline commenting: comment on what each TODO is for or why it's necessary
 
 > 0.5 marks for best coding practices (if necessary): error checks, gas saving
