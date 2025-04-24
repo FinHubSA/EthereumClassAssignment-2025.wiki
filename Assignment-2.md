@@ -24,7 +24,7 @@ In this assignement we have a contract called LiquidityCustodian. This smart con
 
 ## Setup
 
-To avoid the complexities in deploying the Uniswap V3 smart contracts locally, we will use a repository created specifically for that.
+To avoid the complexities in deploying the Uniswap V3 smart contracts locally, we will use a uniwap local deployment [repository](https://github.com/FinHubSA/hardhat-uniswapV3-deploy) created specifically for that.
 
 1. On your terminal, navigate to a directory/folder of your choice using `cd example/directory` and run the following git command in your terminal:
 ```bash
