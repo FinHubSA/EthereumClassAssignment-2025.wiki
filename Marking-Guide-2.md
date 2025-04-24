@@ -7,4 +7,6 @@
 
 > 1 mark for correctness
 
-> 1 mark for best coding practices: Commenting, Error Checks, Gas Saving etc.
+> 0.5 marks for commenting: comment on what each TODO is for or why it's necessary
+
+> 0.5 marks for best coding practices (if necessary): error checks, gas saving
