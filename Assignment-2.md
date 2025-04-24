@@ -42,14 +42,12 @@ npm install
 > - Install the [uniswap V3 core and periphery](https://docs.uniswap.org/contracts/v3/overview) contract files.
 > - Install the [uniswap V3 hardhat deploy scripts](https://github.com/Uniswap/hardhat-v3-deploy).
 
-
 3. Now you will be able to deploy Uniswap V3 smart contracts on your local hardhat network which we will do in the assignment.
 
 ## Assignment
 
 We'll use the `uniswap-pool` branch for Part 2 of the assignment.
 > NOTE: We are using an earlier version of solidity and OpenZeppelin libraries. This is because we are using the @uniswap/v3-core and @uniswap/v3-periphery libraries (check packages/hardhat/package.json). These libraries require a lower version of OpenZeppelin and Solidity. We could have made our own interfaces for the Uniswap smart contracts we interact with and used latest versions of Solidity and OpenZeppelin.
-
 
 1. First fetch the `uniswap-pool` branch from upstream and create a new local branch using the remote branch you fetched:
 ```bash
@@ -62,28 +60,49 @@ git checkout -b uniswap-pool upstream/uniswap-pool
 yarn install
 ```
 
-3. Run the tests. They should all fail.
+3. Start your local hardhat chain.
 ```bash
-yarn test test/Assignment2.ts 
+yarn chain
 ```
 
-4. We'll first fix the MemeCoin.sol smart contract
+4. Deploy the Uniswap smart contracts.
+
+- In a new VS code window, open up the `hardhat-uniswapV3-deploy` project from the `setup` step.
+- Open a terminal in VS code and run the command below:
+
+```bash
+npx hardhat deploy-uniswap
+```
+
+> This command will deploy the uniswap smart contracts on your local chain. So make sure `yarn chain` is running in your project's VS code window i.e. the VS code project you are writing code in.
+
+5. After successfully going through step 4, the terminal will output the addresses of important Uniswap V3 smart contracts that you can interact with.
+
+- `TODO: Copy the weth9, factory, router and positionManager addresses. Paste then in packages/hardhat/contracts/test/Assignment2.ts in the variables WETHTokenAddress, factoryAddress, swapRouterAddress and positionManagerAddress respectively`
+
+6. Now in your project's VS code terminal, run the tests. The tests should all fail.
+
+```bash
+yarn test:local test/Assignment2.ts 
+```
+
+7. We'll first fix the MemeCoin.sol smart contract
 - `TODO: create a _totalSupply of 1000 tokens which have 18 decimal places`
 > NOTE: ETH also has 18 decimal places for divisibility. The smallest unit is called Wei. All values in smart contracts are measured in the smallest units. This is true for tokens as well.
 - `TODO: mint the _totalSupply of tokens to the owner`
 
-5. We'll fix the LiquidityCustodian.sol smart contract
+8. We'll fix the LiquidityCustodian.sol smart contract
 - `TODO: make the LiquidityCustodian contract an IERC721Receiver`
 - `TODO: create the onERC721Received function`
 > NOTE: the function should create an NFT deposit for the sender of NFT to this smart contract
 
-6. We'll fix the _createDeposit method
+9. We'll fix the _createDeposit method
 - `TODO: get the details of the liquidity position from the uniswap NFT manager`
 - `TODO: create Deposit object using the detail above and store it in the deposits mapping`
 > NOTE: the owner of the deposit is whoever has created the liquidity position through this contract or elsewhere and sent this contract their NFT
 - `TODO: store the tokenId in the owners' token array that is in the liquidityTokens mapping`
 
-7. We'll fix the createPool method
+10. We'll fix the createPool method
 - `TODO: assign WETH and MC addresses to new variables token0_ and token1_ addresses`
 > NOTE: for a uniswap pool token0 address should be strictly less than token1 by sort order. 
 - `TODO: create a liquidity pool of WETH and MC token using the uniswap factory`
@@ -93,7 +112,7 @@ yarn test test/Assignment2.ts
 - `TODO: initialize the liquidity pool with the sqrtPriceX96`
 - `TODO: emit the PoolCreate event`
 
-8. We'll fix the mintNewPosition method
+11. We'll fix the mintNewPosition method
 - `TODO: transfer the token0, amount0ToMint, from the msg.sender to this contract`
 - `TODO: transfer the token1, amount1ToMint, from the msg.sender to this contract`
 - `TODO: approve the uniswap position manager to transfer amount0ToMint of token0`
@@ -102,11 +121,11 @@ yarn test test/Assignment2.ts
 > NOTE: this returns the tokenId of the minted NFT that represents the liquidity position
 - `TODO: create the deposit record for the minter/msg.sender`
 
-9. We'll complete the _deleteLiquidityToken method
+12. We'll complete the _deleteLiquidityToken method
 - `TODO: complete the functions _deleteLiquidityToken`
 > NOTE: we implemented a similar method during tutorials
 
-10. Run the tests. They should all pass.
+13. Run the tests. They should all pass.
 ```bash
 yarn test test/Assignment2.ts 
 ```
