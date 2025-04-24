@@ -5,6 +5,6 @@
 - Each `TODO` will have 2 marks, except for `part 8.2`, `10.2` and `part 12` which will have 4 marks each. 18 `TODO`s out of 2 (36) plus 3 `TODO`s out of 4 (12 marks) = 48.
 > Breakdown for 2 Mark TODOs:
 
-> 1.5 marks for correctness
+> 1 mark for correctness
 
-> 0.5 marks for best coding practices
+> 1 mark for best coding practices: Commenting, Error Checks, Gas Saving etc.
