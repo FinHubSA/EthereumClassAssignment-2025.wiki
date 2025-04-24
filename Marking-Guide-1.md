@@ -5,6 +5,6 @@
 - Each `TODO` will have 2 marks. There are 24 `TODO`s which makes 48 marks.
 > Breakdown for 2 Mark TODOs:
 
-> 1.5 marks for correctness
+> 1 mark for correctness
 
-> 0.5 marks for best coding practices
+> 1 mark for best coding practices: Commenting, Error Checks, Gas Saving etc.
